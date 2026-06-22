@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You're Invited — Creator Commerce Leadership Forum | FIFA World Cup 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-deep: #0D1901;
+    --green-moss: #0A2105;
+    --green-shadow: #1B311C;
+    --green-emerald: #317121;
+    --green-midnight: #122202;
+    --green-evergreen: #365A2D;
+    --gold: #E48C34;
+    --gold-light: #F0A855;
+    --sand: #FCF4E2;
+    --ivory: #FFFCF4;
+    --white: #FFFFFF;
+    --text-primary: #FFFCF4;
+    --text-secondary: rgba(252, 244, 226, 0.75);
+    --text-muted: rgba(252, 244, 226, 0.45);
+    --border-subtle: rgba(54, 90, 45, 0.35);
+    --border-gold: rgba(228, 140, 52, 0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--green-deep);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* PITCH LINES SVG BACKGROUND */
+  .pitch-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1.25rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(13,25,1,0.95) 0%, rgba(13,25,1,0) 100%);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 5rem;
+    background-color: var(--green-deep);
+    overflow: hidden;
+  }
+
+  .hero-logos {
+    position: absolute;
+    top: 5.5rem;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+  }
+
+  .logo-levanta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .logo-levanta svg { width: 130px; height: auto; }
+
+  .logo-fifa {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .logo-fifa-mark {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.1rem;
+  }
+
+  .fifa-label {
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .fifa-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+
+  .eyebrow {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .eyebrow::before, .eyebrow::after {
+    content: '';
+    display: block;
+    height: 0.5px;
+    width: 48px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(5rem, 12vw, 10rem);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-subheadline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 3rem;
+  }
+
+  .hero-divider {
+    width: 1px;
+    height: 48px;
+    background: var(--border-subtle);
+    margin: 0 auto 3rem;
+  }
+
+  .event-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .event-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--text-primary);
+  }
+
+  .event-match {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+  }
+
+  .event-details {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 1.25rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .event-details span { display: flex; align-items: center; gap: 0.4rem; }
+
+  .detail-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  .hero-footer-label {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: inline-block;
+    padding: 0.85rem 2.5rem;
+    border: 0.5px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .hero-cta:hover {
+    background: var(--gold);
+    color: var(--green-deep);
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    padding: 6rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-full {
+    max-width: 100%;
+    padding: 6rem 0;
+  }
+
+  .section-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-label {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--text-primary);
+    margin-bottom: 2rem;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--text-secondary);
+  }
+
+  .section-body {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    max-width: 620px;
+  }
+
+  /* HORIZONTAL RULE */
+  .hr {
+    width: 100%;
+    height: 0.5px;
+    background: var(--border-subtle);
+    margin: 0;
+  }
+
+  /* ALTERNATING SECTION BG */
+  .bg-alt {
+    background-color: var(--green-moss);
+  }
+
+  .bg-dark {
+    background-color: var(--green-midnight);
+  }
+
+  /* DETAILS GRID */
+  .details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .detail-card {
+    border-top: 0.5px solid var(--border-gold);
+    padding-top: 1.25rem;
+  }
+
+  .detail-card-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .detail-card-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.4;
+  }
+
+  .detail-card-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* AGENDA */
+  .agenda-list {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .agenda-item {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 0.5px solid var(--border-subtle);
+    align-items: start;
+  }
+
+  .agenda-item:first-child { border-top: 0.5px solid var(--border-subtle); }
+
+  .agenda-time {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    font-weight: 500;
+    padding-top: 0.1rem;
+  }
+
+  .agenda-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+  }
+
+  .agenda-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* TRAVEL */
+  .travel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .travel-card {
+    background: var(--green-shadow);
+    border: 0.5px solid var(--green-evergreen);
+    padding: 1.5rem;
+  }
+
+  .travel-icon {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+
+  .travel-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 0.6rem;
+  }
+
+  .travel-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  /* FAQ */
+  .faq-section {
+    background-color: var(--green-moss);
+    padding: 6rem 0;
+  }
+
+  .faq-list {
+    margin-top: 3rem;
+    border-top: 0.5px solid var(--border-subtle);
+  }
+
+  .faq-item {
+    border-bottom: 0.5px solid var(--border-subtle);
+  }
+
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 1.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .faq-q-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.35;
+  }
+
+  .faq-toggle {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border: 0.5px solid var(--border-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 1.1rem;
+    font-weight: 300;
+    transition: transform 0.25s, background 0.2s;
+    line-height: 1;
+  }
+
+  .faq-item.open .faq-toggle {
+    background: var(--gold);
+    color: var(--green-deep);
+  }
+
+  .faq-answer {
+    display: none;
+    padding: 0 2rem 1.5rem 0;
+  }
+
+  .faq-answer.open { display: block; }
+
+  .faq-answer p {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+  }
+
+  .faq-answer a {
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* FOOTER */
+  footer {
+    background-color: var(--green-midnight);
+    border-top: 0.5px solid var(--border-subtle);
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    text-align: center;
+  }
+
+  .footer-logo svg { width: 110px; height: auto; }
+
+  .footer-text {
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* PITCH FIELD LINES */
+  .pitch-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.05;
+    pointer-events: none;
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    .hero-logos { padding: 0 1.25rem; top: 4.5rem; }
+    .hero { padding: 7rem 1.25rem 5rem; }
+    section { padding: 4rem 1.25rem; }
+    .agenda-item { grid-template-columns: 1fr; gap: 0.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Levanta</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#agenda">Agenda</a></li>
+    <li><a href="#travel">Travel</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+
+  <!-- Pitch Line Art -->
+  <svg class="pitch-svg" viewBox="0 0 1200 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <!-- Outer boundary -->
+    <rect x="60" y="60" width="1080" height="780" fill="none" stroke="#FFFCF4" stroke-width="2"/>
+    <!-- Center circle -->
+    <circle cx="600" cy="450" r="120" fill="none" stroke="#FFFCF4" stroke-width="2"/>
+    <!-- Center spot -->
+    <circle cx="600" cy="450" r="4" fill="#FFFCF4"/>
+    <!-- Halfway line -->
+    <line x1="60" y1="450" x2="1140" y2="450" stroke="#FFFCF4" stroke-width="2"/>
+    <!-- Left penalty area -->
+    <rect x="60" y="262" width="198" height="376" fill="none" stroke="#FFFCF4" stroke-width="2"/>
+    <!-- Left goal area -->
+    <rect x="60" y="342" width="66" height="216" fill="none" stroke="#FFFCF4" stroke-width="2"/>
+    <!-- Left penalty spot -->
+    <circle cx="192" cy="450" r="3" fill="#FFFCF4"/>
+    <!-- Left arc -->
+    <path d="M 258 355 A 120 120 0 0 1 258 545" fill="none" stroke="#FFFCF4" stroke-width="2"/>
+    <!-- Right penalty area -->
+    <rect x="942" y="262" width="198" height="376" fill="none" stroke="#FFFCF4" stroke-width="2"/>
+    <!-- Right goal area -->
+    <rect x="1074" y="342" width="66" height="216" fill="none" stroke="#FFFCF4" stroke-width="2"/>
+    <!-- Right penalty spot -->
+    <circle cx="1008" cy="450" r="3" fill="#FFFCF4"/>
+    <!-- Right arc -->
+    <path d="M 942 355 A 120 120 0 0 0 942 545" fill="none" stroke="#FFFCF4" stroke-width="2"/>
+    <!-- Corner arcs -->
+    <path d="M 60 90 A 30 30 0 0 1 90 60" fill="none" stroke="#FFFCF4" stroke-width="2"/>
+    <path d="M 1110 60 A 30 30 0 0 1 1140 90" fill="none" stroke="#FFFCF4" stroke-width="2"/>
+    <path d="M 60 810 A 30 30 0 0 0 90 840" fill="none" stroke="#FFFCF4" stroke-width="2"/>
+    <path d="M 1110 840 A 30 30 0 0 0 1140 810" fill="none" stroke="#FFFCF4" stroke-width="2"/>
+    <!-- Center mark -->
+    <circle cx="600" cy="450" r="6" fill="none" stroke="#FFFCF4" stroke-width="2"/>
+  </svg>
+
+  <!-- Logos -->
+  <div class="hero-logos">
+    <div class="logo-levanta">
+      <svg viewBox="0 0 130 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Levanta">
+        <text x="0" y="24" font-family="Playfair Display, serif" font-size="22" font-weight="500" fill="#FFFCF4" letter-spacing="1">Levanta</text>
+        <rect x="0" y="27" width="80" height="1" fill="#317121" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="logo-fifa-mark">
+      <span class="fifa-label">FIFA World Cup</span>
+      <span class="fifa-name">USA · Canada · Mexico 2026&#8482;</span>
+    </div>
+  </div>
+
+  <!-- Hero Content -->
+  <div class="eyebrow">Exclusive Private Invitation</div>
+  <h1 class="hero-headline">You're Invited</h1>
+  <p class="hero-subheadline">Creator Commerce Leadership Forum</p>
+
+  <div class="hero-divider"></div>
+
+  <div class="event-meta">
+    <p class="event-title">FIFA World Cup 2026</p>
+    <p class="event-match">Egypt &nbsp;&#183;&nbsp; Iran</p>
+    <div class="event-details">
+      <span>Friday, June 26, 2026</span>
+      <span class="detail-dot"></span>
+      <span>6:30 PM</span>
+      <span class="detail-dot"></span>
+      <span>Lumen Field</span>
+      <span class="detail-dot"></span>
+      <span>Seattle, WA</span>
+      <span class="detail-dot"></span>
+      <span>Private Suite</span>
+    </div>
+    <a href="mailto:events@levanta.io" class="hero-cta">Request Your Seat</a>
+  </div>
+
+  <p class="hero-footer-label">An Official Levanta Experience</p>
+</div>
+
+<!-- ABOUT -->
+<div class="hr"></div>
+<section id="about">
+  <p class="section-label">About the Evening</p>
+  <h2 class="section-title">An evening built for <em>builders</em></h2>
+  <p class="section-body">The Creator Commerce Leadership Forum is an intimate gathering of ecommerce executives, brand leaders, and affiliate innovators — hosted by Levanta in a private suite at Lumen Field. Over the course of the evening, you'll join a curated conversation on the future of creator-led commerce, followed by premium matchday access to one of the opening matches of the 2026 FIFA World Cup.</p>
+  <p class="section-body" style="margin-top: 1.25rem;">This is not a conference. There are no slides, no pitch decks. Just the right people, in the right room, at the right moment.</p>
+
+  <div class="details-grid">
+    <div class="detail-card">
+      <p class="detail-card-label">Date</p>
+      <p class="detail-card-value">Friday, June 26</p>
+      <p class="detail-card-sub">2026</p>
+    </div>
+    <div class="detail-card">
+      <p class="detail-card-label">Doors Open</p>
+      <p class="detail-card-value">6:30 PM Pacific</p>
+      <p class="detail-card-sub">Welcome reception begins</p>
+    </div>
+    <div class="detail-card">
+      <p class="detail-card-label">Venue</p>
+      <p class="detail-card-value">Lumen Field</p>
+      <p class="detail-card-sub">Private Suite · Seattle, WA</p>
+    </div>
+    <div class="detail-card">
+      <p class="detail-card-label">Match</p>
+      <p class="detail-card-value">Egypt vs. Iran</p>
+      <p class="detail-card-sub">Kickoff at 8:00 PM</p>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<div style="background: var(--green-moss); padding: 6rem 0;" id="agenda">
+  <div class="section-inner">
+    <p class="section-label">Evening Schedule</p>
+    <h2 class="section-title">What to expect</h2>
+
+    <div class="agenda-list">
+      <div class="agenda-item">
+        <p class="agenda-time">6:30 PM</p>
+        <div>
+          <p class="agenda-title">Arrival & Welcome Reception</p>
+          <p class="agenda-desc">Suite check-in opens. Complimentary food and beverages served. Meet your fellow guests and the Levanta team.</p>
+        </div>
+      </div>
+      <div class="agenda-item">
+        <p class="agenda-time">7:00 PM</p>
+        <div>
+          <p class="agenda-title">Creator Commerce Leadership Forum</p>
+          <p class="agenda-desc">A closed-room conversation on creator-led commerce, affiliate growth, and the next chapter of ecommerce. Hosted by Levanta leadership with invited executives.</p>
+        </div>
+      </div>
+      <div class="agenda-item">
+        <p class="agenda-time">7:45 PM</p>
+        <div>
+          <p class="agenda-title">Pre-Match Networking</p>
+          <p class="agenda-desc">Open time in the suite. Continue conversations, enjoy the views, and settle in ahead of kickoff.</p>
+        </div>
+      </div>
+      <div class="agenda-item">
+        <p class="agenda-time">8:00 PM</p>
+        <div>
+          <p class="agenda-title">Egypt vs. Iran — Kickoff</p>
+          <p class="agenda-desc">FIFA World Cup 2026 Group Stage. Full match access from your private suite seat, with premium service throughout the evening.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRAVEL -->
+<div style="background: var(--green-deep); padding: 6rem 0;" id="travel">
+  <div class="section-inner">
+    <p class="section-label">Getting There</p>
+    <h2 class="section-title">Travel & Arrival</h2>
+    <p class="section-body">Lumen Field is located in the SoDo neighborhood of Seattle, directly accessible via light rail. On matchday, transit is strongly recommended — parking in the stadium area is limited and fills quickly.</p>
+
+    <div class="travel-grid">
+      <div class="travel-card">
+        <p class="travel-icon">Light Rail</p>
+        <p class="travel-title">1 Line — Easiest Route</p>
+        <p class="travel-text">The 1 Line light rail runs directly from Seattle-Tacoma International Airport (SEA) to Stadium Station, steps from Lumen Field. It's the fastest and most reliable option on matchday.</p>
+      </div>
+      <div class="travel-card">
+        <p class="travel-icon">Rideshare</p>
+        <p class="travel-title">Uber & Lyft</p>
+        <p class="travel-text">Rideshare is convenient for guests traveling from downtown or the hotel district. Expect surge pricing near kickoff — plan to arrive before 6:15 PM to avoid delays.</p>
+      </div>
+      <div class="travel-card">
+        <p class="travel-icon">Parking</p>
+        <p class="travel-title">Limited Availability</p>
+        <p class="travel-text">Stadium-adjacent parking fills hours before major matches. If you're driving, reserve a spot in advance via SpotHero or ParkWhiz. Transit remains the recommended option.</p>
+      </div>
+      <div class="travel-card">
+        <p class="travel-icon">Address</p>
+        <p class="travel-title">Lumen Field</p>
+        <p class="travel-text">800 Occidental Ave S<br>Seattle, WA 98134<br><br>Suite access is through the premium entrance — your digital ticket will include entry instructions.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-section" id="faq">
+  <div class="section-inner">
+    <p class="section-label">Questions</p>
+    <h2 class="section-title">Frequently asked</h2>
+
+    <div class="faq-list" id="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-q-text">What's included?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Private suite access for the full evening, premium seating for the match, complimentary food and beverages, and a seat at the Creator Commerce Leadership Forum.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-q-text">What time should I arrive?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Suite check-in opens at 6:30 PM Pacific. We recommend arriving right at 6:30 to enjoy the welcome reception and networking. The Forum begins at 7:00 PM, and the match kicks off at 8:00 PM.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-q-text">Is this a private event?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Yes. This is an invite-only gathering with limited capacity, hosted by Levanta in a private suite at Lumen Field.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-q-text">What should I wear?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Smart casual. You'll be comfortable in anything from elevated everyday wear to business casual. Seattle evenings in June can be cool, so a light layer is a good idea.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-q-text">Can I bring a guest?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>This invitation is reserved for you personally. If you'd like to inquire about additional access, reach out to your Levanta contact and we'll do our best to accommodate.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-q-text">How do I get there and where do I park?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>See the Travel section above. The 1 Line light rail is the easiest route on matchday and connects directly from SEA airport. Stadium-area parking is limited, so transit or rideshare is recommended.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-q-text">Who do I contact with questions?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Reply directly to your invitation email, or reach the Levanta events team at <a href="mailto:events@levanta.io">events@levanta.io</a>. We're glad to help with anything before the evening.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <svg viewBox="0 0 110 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Levanta">
+      <text x="0" y="21" font-family="Playfair Display, serif" font-size="19" font-weight="500" fill="#FFFCF4" letter-spacing="1">Levanta</text>
+      <rect x="0" y="24" width="70" height="0.75" fill="#317121" opacity="0.5"/>
+    </svg>
+  </div>
+  <p class="footer-text">An Official Levanta Experience &nbsp;·&nbsp; Seattle &nbsp;·&nbsp; June 26, 2026</p>
+</footer>
+
+<script>
+  const faqItems = document.querySelectorAll('.faq-item');
+
+  faqItems.forEach(item => {
+    const btn = item.querySelector('.faq-question');
+    const answer = item.querySelector('.faq-answer');
+    const toggle = item.querySelector('.faq-toggle');
+
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+
+      faqItems.forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-answer').classList.remove('open');
+        i.querySelector('.faq-toggle').textContent = '+';
+        i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+      });
+
+      if (!isOpen) {
+        item.classList.add('open');
+        answer.classList.add('open');
+        toggle.textContent = '×';
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
